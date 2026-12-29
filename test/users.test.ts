@@ -151,6 +151,28 @@ describe("Users", () => {
     );
   });
 
+  it("GET /users/{id}/asset-quotas with page token and filter", async () => {
+    const { fetchMock, calls } = makeFetchMock([
+      { status: 200, body: { assetQuotas: [] } },
+    ]);
+    const openCloud = new OpenCloud({
+      apiKey: "test-api-key",
+      baseUrl,
+      fetchImpl: fetchMock,
+    });
+    const filter = "quotaType == RateLimitUpload && assetType == Audio";
+
+    await openCloud.users.listAssetQuotas("123456789", {
+      pageToken: "quota-token-123",
+      filter,
+    });
+
+    const searchParams = calls[0]?.url.searchParams;
+    expect(searchParams?.get("pageToken")).toBe("quota-token-123");
+    expect(searchParams?.get("filter")).toBe(filter);
+    expect(searchParams?.has("maxPageSize")).toBe(false);
+  });
+
   it("GET /users/{id}:generateThumbnail", async () => {
     const mockThumbnail: UserThumbnail = {
       response: {
