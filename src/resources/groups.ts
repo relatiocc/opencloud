@@ -244,6 +244,10 @@ export class Groups {
 
     return this.http.request<GroupRolesPage>(
       `/cloud/v2/groups/${groupId}/roles`,
+      {
+        method: "GET",
+        searchParams,
+      },
     );
   }
 
@@ -297,6 +301,39 @@ export class Groups {
       `/cloud/v2/groups/${groupId}/memberships/${membershipId}`,
       {
         method: "PATCH",
+        body: JSON.stringify({
+          role: `groups/${groupId}/roles/${roleId}`,
+        }),
+      },
+    );
+  }
+
+  async assignGroupRole(
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.changeGroupRole("assignRole", groupId, membershipId, roleId);
+  }
+
+  async unassignGroupRole(
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.changeGroupRole("unassignRole", groupId, membershipId, roleId);
+  }
+
+  private async changeGroupRole(
+    action: "assignRole" | "unassignRole",
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.http.request<GroupMembershipItem>(
+      `/cloud/v2/groups/${groupId}/memberships/${membershipId}:${action}`,
+      {
+        method: "POST",
         body: JSON.stringify({
           role: `groups/${groupId}/roles/${roleId}`,
         }),

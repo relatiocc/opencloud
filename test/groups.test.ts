@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { OpenCloud } from "../src";
-import { makeFetchMock } from "./_utils";
+import { makeFetchMock, mockPermissions } from "./_utils";
 import type {
   Group,
   GroupMembershipItemsPage,
@@ -186,6 +186,7 @@ describe("Groups", () => {
           updateTime: "2024-01-15T10:30:00.000Z",
           user: "users/111111111",
           role: "groups/123456789/roles/12345",
+          roles: ["groups/123456789/roles/12345"],
         },
         {
           path: "groups/123456789/memberships/2",
@@ -193,6 +194,7 @@ describe("Groups", () => {
           updateTime: "2023-05-10T09:20:00.000Z",
           user: "users/222222222",
           role: "groups/123456789/roles/67890",
+          roles: ["groups/123456789/roles/67890"],
         },
         {
           path: "groups/123456789/memberships/3",
@@ -200,6 +202,7 @@ describe("Groups", () => {
           updateTime: "2024-10-01T16:00:00.000Z",
           user: "users/333333333",
           role: "groups/123456789/roles/11111",
+          roles: ["groups/123456789/roles/11111"],
         },
       ],
       nextPageToken: "membership-token-xyz",
@@ -236,6 +239,7 @@ describe("Groups", () => {
           updateTime: "2024-06-15T12:00:00.000Z",
           user: "users/444444444",
           role: "groups/123456789/roles/22222",
+          roles: ["groups/123456789/roles/22222"],
         },
       ],
     };
@@ -271,6 +275,7 @@ describe("Groups", () => {
           updateTime: "2024-01-15T10:30:00.000Z",
           user: "users/111111111",
           role: "groups/123456789/roles/7920705",
+          roles: ["groups/123456789/roles/7920705"],
         },
       ],
     };
@@ -372,7 +377,7 @@ describe("Groups", () => {
           description: "New members",
           rank: 0,
           memberCount: 50,
-          permissions: [],
+          permissions: mockPermissions,
         },
         {
           path: "groups/123456789/roles/7920705",
@@ -383,7 +388,7 @@ describe("Groups", () => {
           description: "Group administrators",
           rank: 255,
           memberCount: 5,
-          permissions: [],
+          permissions: mockPermissions,
         },
       ],
       nextPageToken: "roles-token-abc",
@@ -421,7 +426,7 @@ describe("Groups", () => {
           description: "Regular members",
           rank: 1,
           memberCount: 100,
-          permissions: [],
+          permissions: mockPermissions,
         },
       ],
     };
@@ -443,7 +448,7 @@ describe("Groups", () => {
     expect(result.groupRoles).toHaveLength(1);
     expect(result.groupRoles[0]?.displayName).toBe("Member");
     expect(calls[0]?.url.toString()).toBe(
-      `${baseUrl}/cloud/v2/groups/123456789/roles`,
+      `${baseUrl}/cloud/v2/groups/123456789/roles?maxPageSize=50&pageToken=page-token-xyz`,
     );
   });
 
@@ -457,7 +462,7 @@ describe("Groups", () => {
       description: "Group administrators with full permissions",
       rank: 255,
       memberCount: 5,
-      permissions: [],
+      permissions: mockPermissions,
     };
 
     const { fetchMock, calls } = makeFetchMock([
@@ -487,6 +492,7 @@ describe("Groups", () => {
       updateTime: "2024-10-22T15:00:00.000Z",
       user: "users/456789123",
       role: "groups/123456789/roles/7920705",
+      roles: ["groups/123456789/roles/7920705"],
     };
 
     const { fetchMock, calls } = makeFetchMock([
@@ -513,4 +519,45 @@ describe("Groups", () => {
     expect(calls[0]?.init?.method).toBe("PATCH");
     expect(calls[0]?.init?.body).toContain("groups/123456789/roles/7920705");
   });
+
+  it.each([
+    ["assignRole", "assignGroupRole"],
+    ["unassignRole", "unassignGroupRole"],
+  ] as const)(
+    "POST /groups/{id}/memberships/{membershipId}:%s",
+    async (action, method) => {
+      const mockMembership: GroupMembershipItem = {
+        path: "groups/123456789/memberships/456789123",
+        createTime: "2020-01-15T10:30:00.000Z",
+        updateTime: "2024-10-22T15:00:00.000Z",
+        user: "users/456789123",
+        role: "groups/123456789/roles/7920705",
+        roles: ["groups/123456789/roles/7920705"],
+      };
+
+      const { fetchMock, calls } = makeFetchMock([
+        { status: 200, body: mockMembership },
+      ]);
+      const openCloud = new OpenCloud({
+        apiKey: "test-api-key",
+        baseUrl,
+        fetchImpl: fetchMock,
+      });
+
+      const result = await openCloud.groups[method](
+        "123456789",
+        "456789123",
+        "7920705",
+      );
+
+      expect(result).toEqual(mockMembership);
+      expect(calls[0]?.url.toString()).toBe(
+        `${baseUrl}/cloud/v2/groups/123456789/memberships/456789123:${action}`,
+      );
+      expect(calls[0]?.init?.method).toBe("POST");
+      expect(calls[0]?.init?.body).toBe(
+        JSON.stringify({ role: "groups/123456789/roles/7920705" }),
+      );
+    },
+  );
 });
