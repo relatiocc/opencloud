@@ -95,6 +95,14 @@ for (const quota of quotas.assetQuotas) {
 }
 ```
 
+Filter by quota type and asset type:
+
+```typescript
+const audioQuotas = await client.users.listAssetQuotas("123456789", {
+  filter: "quotaType == RateLimitUpload && assetType == Audio"
+});
+```
+
 ## Sending Notifications
 
 Send a notification to a user:
@@ -120,10 +128,13 @@ await client.users.createNotification("123456789", {
     },
     analyticsData: {
       category: "Daily Rewards"
-    }
+    },
+    scheduleTime: "2026-12-30T18:00:00Z"
   }
 });
 ```
+
+Omit `scheduleTime` to deliver the notification immediately.
 
 ::: warning
 Notifications require proper API key permissions for the specified universe.
