@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@relatiohq/opencloud.svg)](https://www.npmjs.com/package/@relatiohq/opencloud)
 [![npm downloads](https://img.shields.io/npm/dm/@relatiohq/opencloud.svg)](https://www.npmjs.com/package/@relatiohq/opencloud)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg)](https://www.typescriptlang.org/)
 [![codecov](https://codecov.io/gh/relatiocc/opencloud/branch/main/graph/badge.svg)](https://codecov.io/gh/relatiocc/opencloud)
 
 A lightweight, type-safe TypeScript SDK for interacting with the Roblox Open Cloud API. Zero dependencies, built-in retry logic, and full TypeScript support.

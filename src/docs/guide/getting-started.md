@@ -60,7 +60,7 @@ const inventory = await client.users.listInventoryItems("123456789", {
 });
 
 for (const item of inventory.inventoryItems) {
-  console.log(item.assetDetails.displayName);
+  console.log(item.assetDetails?.assetId);
 }
 ```
 

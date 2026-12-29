@@ -134,6 +134,17 @@ await client.universes.publishMessage("123456789", {
 Use MessagingService in your game to subscribe to topics and receive these messages.
 :::
 
+## Restarting Servers
+
+Restart servers running an outdated version, optionally giving players time to migrate:
+
+```typescript
+await client.universes.restartUniverseServers("123456789", {
+  bleedOffServers: true,
+  bleedOffDurationMinutes: 10
+});
+```
+
 ## Translating Text
 
 Translate strings into multiple languages:

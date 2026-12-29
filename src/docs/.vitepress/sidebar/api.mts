@@ -37,6 +37,10 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
               'link': '/api/classes/RateLimitError'
             },
             {
+              'text': 'Universes',
+              'link': '/api/classes/Universes'
+            },
+            {
               'text': 'Users',
               'link': '/api/classes/Users'
             }
@@ -61,6 +65,14 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
             {
               'text': 'CollectibleDetails',
               'link': '/api/interfaces/CollectibleDetails'
+            },
+            {
+              'text': 'GameJoinRestriction',
+              'link': '/api/interfaces/GameJoinRestriction'
+            },
+            {
+              'text': 'GameJoinRestrictionResponse',
+              'link': '/api/interfaces/GameJoinRestrictionResponse'
             },
             {
               'text': 'GamePassDetails',
@@ -115,6 +127,46 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
               'link': '/api/interfaces/PrivateServerDetails'
             },
             {
+              'text': 'PublishMessageBody',
+              'link': '/api/interfaces/PublishMessageBody'
+            },
+            {
+              'text': 'RestartUniverseServersBody',
+              'link': '/api/interfaces/RestartUniverseServersBody'
+            },
+            {
+              'text': 'SocialLink',
+              'link': '/api/interfaces/SocialLink'
+            },
+            {
+              'text': 'SpeechAssetBody',
+              'link': '/api/interfaces/SpeechAssetBody'
+            },
+            {
+              'text': 'SpeechAssetOperation',
+              'link': '/api/interfaces/SpeechAssetOperation'
+            },
+            {
+              'text': 'SpeechAssetResponse',
+              'link': '/api/interfaces/SpeechAssetResponse'
+            },
+            {
+              'text': 'TranslateTextBody',
+              'link': '/api/interfaces/TranslateTextBody'
+            },
+            {
+              'text': 'TranslateTextResponse',
+              'link': '/api/interfaces/TranslateTextResponse'
+            },
+            {
+              'text': 'Universe',
+              'link': '/api/interfaces/Universe'
+            },
+            {
+              'text': 'UniverseBody',
+              'link': '/api/interfaces/UniverseBody'
+            },
+            {
               'text': 'User',
               'link': '/api/interfaces/User'
             },
@@ -135,6 +187,14 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
               'link': '/api/interfaces/UserNotificationSource'
             },
             {
+              'text': 'UserRestriction',
+              'link': '/api/interfaces/UserRestriction'
+            },
+            {
+              'text': 'UserRestrictionLog',
+              'link': '/api/interfaces/UserRestrictionLog'
+            },
+            {
               'text': 'UserThumbnail',
               'link': '/api/interfaces/UserThumbnail'
             }
@@ -145,12 +205,20 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
           'collapsed': true,
           'items': [
             {
+              'text': 'AgeRating',
+              'link': '/api/type-aliases/AgeRating'
+            },
+            {
               'text': 'AssetQuotasPage',
               'link': '/api/type-aliases/AssetQuotasPage'
             },
             {
               'text': 'AssetType',
               'link': '/api/type-aliases/AssetType'
+            },
+            {
+              'text': 'AuthConfig',
+              'link': '/api/type-aliases/AuthConfig'
             },
             {
               'text': 'GroupMembershipItemsPage',
@@ -175,6 +243,10 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
             {
               'text': 'JoinRequestItemsPage',
               'link': '/api/type-aliases/JoinRequestItemsPage'
+            },
+            {
+              'text': 'LanguageCode',
+              'link': '/api/type-aliases/LanguageCode'
             },
             {
               'text': 'NotificationType',
@@ -207,6 +279,18 @@ export const apiSidebar: DefaultTheme.SidebarMulti = {
             {
               'text': 'ThumbnailShape',
               'link': '/api/type-aliases/ThumbnailShape'
+            },
+            {
+              'text': 'UserRestrictionLogPage',
+              'link': '/api/type-aliases/UserRestrictionLogPage'
+            },
+            {
+              'text': 'UserRestrictionPage',
+              'link': '/api/type-aliases/UserRestrictionPage'
+            },
+            {
+              'text': 'Visibility',
+              'link': '/api/type-aliases/Visibility'
             }
           ]
         }
