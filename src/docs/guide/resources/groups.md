@@ -45,17 +45,23 @@ console.log(`Admin count: ${admins.groupMemberships.length}`);
 
 ### Updating Member Roles
 
-Change a member's role in the group:
+Members can hold multiple roles. Assign or unassign them individually:
 
 ```typescript
-const updated = await client.groups.updateGroupMembership(
-  "123456789",     // Group ID
-  "987654321",     // Membership ID (user ID)
-  "12345"          // New role ID
+await client.groups.assignGroupRole("123456789", "987654321", "12345");
+
+const updated = await client.groups.unassignGroupRole(
+  "123456789",
+  "987654321",
+  "67890"
 );
 
-console.log(`Updated role: ${updated.role}`);
+console.log(`Current roles: ${updated.roles.join(", ")}`);
 ```
+
+::: warning
+Roblox has deprecated the endpoint behind `updateGroupMembership`. Use `assignGroupRole` and `unassignGroupRole` instead.
+:::
 
 ## Managing Group Roles
 
@@ -136,20 +142,9 @@ console.log("Join request declined");
 
 ## Working with Group Shouts
 
-Retrieve the current group shout (announcement):
-
-```typescript
-const shout = await client.groups.getGroupShout("123456789");
-
-if (shout.content) {
-  console.log(shout.content);        // Shout message
-  console.log(shout.poster);         // User who posted
-  console.log(shout.createTime);
-  console.log(shout.updateTime);
-} else {
-  console.log("No active shout");
-}
-```
+::: warning
+Roblox has removed the group shout endpoint from Open Cloud. `getGroupShout` now fails with a 404 error.
+:::
 
 ## Complete Example
 
@@ -170,7 +165,7 @@ const adminRole = roles.groupRoles.find(r => r.displayName === "Admin");
 // List members with admin role
 if (adminRole) {
   const admins = await client.groups.listGroupMemberships("123456789", {
-    filter: `role == '${adminRole.id}'`
+    filter: `role == '${adminRole.path}'`
   });
   console.log(`Total admins: ${admins.groupMemberships.length}`);
 }

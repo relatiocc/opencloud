@@ -1,11 +1,7 @@
 import type { Page } from "./common";
 
 export type SocialNetworkProfiles =
-  | "facebook"
-  | "twitter"
-  | "youtube"
-  | "twitch"
-  | "guilded";
+  "facebook" | "twitter" | "youtube" | "twitch" | "guilded";
 export type SocialNetworkVisibility =
   | "SOCIAL_NETWORK_VISIBILITY_UNSPECIFIED"
   | "NO_ONE"
@@ -121,7 +117,8 @@ export interface AssetQuota {
   path: string;
   quotaType: QuotaType;
   assetType: AssetType;
-  usage: number;
+  usage: string;
+  capacity: string;
   period: QuotaPeriod;
   usageResetTime: string;
 }
@@ -182,9 +179,7 @@ export type InventoryItemAssetType =
   | "PURCHASED_PLACE";
 
 export type InstanceState =
-  | "COLLECTIBLE_ITEM_INSTANCE_STATE_UNSPECIFIED"
-  | "AVAILABLE"
-  | "HOLD";
+  "COLLECTIBLE_ITEM_INSTANCE_STATE_UNSPECIFIED" | "AVAILABLE" | "HOLD";
 
 export interface CollectibleDetails {
   itemId: string;
@@ -240,6 +235,7 @@ export interface UserNotificationPayload {
   analyticsData: {
     category: string;
   };
+  scheduleTime?: string;
 }
 
 export interface UserNotificationResponse {

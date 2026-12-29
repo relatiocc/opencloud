@@ -196,6 +196,8 @@ export class Groups {
   /**
    * Get group shout by group ID.
    *
+   * @deprecated Roblox has removed the group shout endpoint from Open Cloud. This request returns a 404.
+   *
    * @param groupId - The unique group ID (numeric string)
    * @returns Promise resolving to the group's shout data
    * @throws {AuthError} If API key is invalid
@@ -244,6 +246,10 @@ export class Groups {
 
     return this.http.request<GroupRolesPage>(
       `/cloud/v2/groups/${groupId}/roles`,
+      {
+        method: "GET",
+        searchParams,
+      },
     );
   }
 
@@ -273,6 +279,8 @@ export class Groups {
   /**
    * Update group membership by group ID, membership ID and role ID.
    *
+   * @deprecated Roblox has deprecated this endpoint. Use {@link Groups.assignGroupRole} and {@link Groups.unassignGroupRole} instead.
+   *
    * @param groupId - The unique group ID (numeric string)
    * @param membershipId - The unique membership ID (numeric string)
    * @param roleId - The unique role ID to assign (numeric string)
@@ -297,6 +305,79 @@ export class Groups {
       `/cloud/v2/groups/${groupId}/memberships/${membershipId}`,
       {
         method: "PATCH",
+        body: JSON.stringify({
+          role: `groups/${groupId}/roles/${roleId}`,
+        }),
+      },
+    );
+  }
+
+  /**
+   * Assigns a role to a group member. If the member already holds the role, no action is taken.
+   *
+   * A user ID can be used in place of a membership ID.
+   *
+   * @param groupId - The unique group ID (numeric string)
+   * @param membershipId - The unique membership ID or user ID (numeric string)
+   * @param roleId - The unique role ID to assign (numeric string)
+   * @returns Promise resolving to the updated group membership
+   * @throws {AuthError} If API key is invalid
+   * @throws {OpenCloudError} If the group, membership, or role is not found or other API error occurs
+   *
+   * @example
+   * ```typescript
+   * const membership = await client.groups.assignGroupRole('123456789', '456789123', '7920705');
+   * console.log(membership.roles);
+   * ```
+   *
+   * @see https://create.roblox.com/docs/cloud/reference/GroupMembership#Cloud_AssignGroupRole
+   */
+  async assignGroupRole(
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.changeGroupRole("assignRole", groupId, membershipId, roleId);
+  }
+
+  /**
+   * Unassigns a role from a group member. If the member does not hold the role, no action is taken.
+   *
+   * A user ID can be used in place of a membership ID.
+   *
+   * @param groupId - The unique group ID (numeric string)
+   * @param membershipId - The unique membership ID or user ID (numeric string)
+   * @param roleId - The unique role ID to unassign (numeric string)
+   * @returns Promise resolving to the updated group membership
+   * @throws {AuthError} If API key is invalid
+   * @throws {OpenCloudError} If the group, membership, or role is not found or other API error occurs
+   *
+   * @example
+   * ```typescript
+   * const membership = await client.groups.unassignGroupRole('123456789', '456789123', '7920705');
+   * console.log(membership.roles);
+   * ```
+   *
+   * @see https://create.roblox.com/docs/cloud/reference/GroupMembership#Cloud_UnassignGroupRole
+   */
+  async unassignGroupRole(
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.changeGroupRole("unassignRole", groupId, membershipId, roleId);
+  }
+
+  private async changeGroupRole(
+    action: "assignRole" | "unassignRole",
+    groupId: string,
+    membershipId: string,
+    roleId: string,
+  ): Promise<GroupMembershipItem> {
+    return this.http.request<GroupMembershipItem>(
+      `/cloud/v2/groups/${groupId}/memberships/${membershipId}:${action}`,
+      {
+        method: "POST",
         body: JSON.stringify({
           role: `groups/${groupId}/roles/${roleId}`,
         }),

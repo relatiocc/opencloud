@@ -12,8 +12,8 @@ const user = await client.users.get("123456789");
 // TypeScript knows the exact structure
 user.displayName;        // string
 user.name;               // string
-user.hasVerifiedBadge;   // boolean
-user.created;            // string (ISO date)
+user.premium;            // boolean
+user.createTime;         // string (ISO date)
 ```
 
 ## Importing Types
@@ -79,7 +79,7 @@ const client = new OpenCloud(config);
 The SDK exports enums for common values:
 
 ```typescript
-import type { AssetType, InventoryItemAssetType } from "@relatiohq/opencloud";
+import type { InventoryItemAssetType } from "@relatiohq/opencloud";
 
 // Filter by specific asset types
 const items = await client.users.listInventoryItems("123456789", {
@@ -88,8 +88,9 @@ const items = await client.users.listInventoryItems("123456789", {
 
 // TypeScript knows the asset type
 items.inventoryItems.forEach(item => {
-  const assetType: string = item.assetDetails.assetType;
-  // Could be: "HAT", "CLASSIC_PANTS", "TSHIRT", etc.
+  const assetType: InventoryItemAssetType | undefined =
+    item.assetDetails?.inventoryItemAssetType;
+  // Could be: "HAT", "CLASSIC_PANTS", "CLASSIC_TSHIRT", etc.
 });
 ```
 

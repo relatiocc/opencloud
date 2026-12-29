@@ -113,7 +113,8 @@ describe("Users", () => {
           path: "users/123456789/asset-quotas/1",
           quotaType: "RATE_LIMIT_UPLOAD",
           assetType: "IMAGE",
-          usage: 15,
+          usage: "15",
+          capacity: "100",
           period: "MONTH",
           usageResetTime: "2024-11-01T00:00:00.000Z",
         },
@@ -121,7 +122,8 @@ describe("Users", () => {
           path: "users/123456789/asset-quotas/2",
           quotaType: "RATE_LIMIT_UPLOAD",
           assetType: "AUDIO",
-          usage: 5,
+          usage: "5",
+          capacity: "50",
           period: "DAY",
           usageResetTime: "2024-10-21T00:00:00.000Z",
         },
@@ -147,6 +149,28 @@ describe("Users", () => {
     expect(calls[0]?.url.toString()).toBe(
       `${baseUrl}/cloud/v2/users/123456789/asset-quotas?maxPageSize=10`,
     );
+  });
+
+  it("GET /users/{id}/asset-quotas with page token and filter", async () => {
+    const { fetchMock, calls } = makeFetchMock([
+      { status: 200, body: { assetQuotas: [] } },
+    ]);
+    const openCloud = new OpenCloud({
+      apiKey: "test-api-key",
+      baseUrl,
+      fetchImpl: fetchMock,
+    });
+    const filter = "quotaType == RateLimitUpload && assetType == Audio";
+
+    await openCloud.users.listAssetQuotas("123456789", {
+      pageToken: "quota-token-123",
+      filter,
+    });
+
+    const searchParams = calls[0]?.url.searchParams;
+    expect(searchParams?.get("pageToken")).toBe("quota-token-123");
+    expect(searchParams?.get("filter")).toBe(filter);
+    expect(searchParams?.has("maxPageSize")).toBe(false);
   });
 
   it("GET /users/{id}:generateThumbnail", async () => {

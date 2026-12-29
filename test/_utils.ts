@@ -1,3 +1,38 @@
+import type { GroupPermissions } from "../src/types";
+
+export const mockPermissions: GroupPermissions = {
+  viewWallPosts: true,
+  createWallPosts: true,
+  deleteWallPosts: false,
+  viewGroupShout: true,
+  createGroupShout: false,
+  changeRank: false,
+  acceptRequests: false,
+  exileMembers: false,
+  manageRelationships: false,
+  viewAuditLog: false,
+  spendGroupFunds: false,
+  advertiseGroup: false,
+  createAvatarItems: false,
+  manageAvatarItems: false,
+  manageGroupUniverses: false,
+  viewUniverseAnalytics: false,
+  createApiKeys: false,
+  manageApiKeys: false,
+  banMembers: false,
+  viewForums: true,
+  manageCategories: false,
+  createPosts: true,
+  lockPosts: false,
+  pinPosts: false,
+  removePosts: false,
+  createComments: true,
+  removeComments: false,
+  manageBlockedWords: false,
+  viewBlockedWords: false,
+  bypassSlowMode: false,
+};
+
 export type MockResponse = {
   status: number;
   headers?: Record<string, string>;

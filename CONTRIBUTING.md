@@ -23,8 +23,8 @@ This project adheres to a Code of Conduct that all contributors are expected to 
 
 ### Prerequisites
 
-- Node.js >= 18
-- pnpm >= 10.17.1 (this project uses pnpm as its package manager)
+- Node.js >= 22.18
+- pnpm >= 12.31.0 (this project uses pnpm as its package manager)
 - Git
 
 ### Fork and Clone
@@ -115,7 +115,7 @@ Branch naming conventions:
 - `pnpm lint:format` - Check code formatting
 - `pnpm format` - Format code with Prettier
 - `pnpm docs` - Generate documentation
-- `pnpm docs:watch` - Generate documentation in watch mode
+- `pnpm docs:dev` - Serve documentation locally with live reload
 
 ## Coding Standards
 
@@ -233,8 +233,8 @@ This project uses TypeDoc to generate documentation:
 # Generate documentation
 pnpm docs
 
-# Generate documentation in watch mode
-pnpm docs:watch
+# Serve documentation locally with live reload
+pnpm docs:dev
 ```
 
 ## Submitting Changes

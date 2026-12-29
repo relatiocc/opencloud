@@ -3,6 +3,7 @@ import { ListOptions } from "../types";
 import {
   GameJoinRestriction,
   PublishMessageBody,
+  RestartUniverseServersBody,
   SpeechAssetBody,
   SpeechAssetOperation,
   SpeechAssetResponse,
@@ -323,24 +324,33 @@ export class Universes {
    * Restarts all active servers for a specific universe if and only if a new version of the experience has been published.
    * Used for releasing experience updates.
    *
-   * @param universeId The universe ID (numeric string)
+   * Pass `closeAllVersions` to restart servers running every version, `placeIds` to limit the restart to specific places, and `bleedOffServers` with `bleedOffDurationMinutes` to stop matchmaking while giving players time to migrate.
+   *
+   * @param universeId - The universe ID (numeric string)
+   * @param body - Optional restart options
    * @returns Promise resolving to void
    * @throws {AuthError} If API key is invalid
    * @throws {OpenCloudError} If the universeId is invalid or other API error occurs
    *
    * @example
    * ```typescript
-   * await client.universes.restartUniverseServers('123456789');
+   * await client.universes.restartUniverseServers('123456789', {
+   *   bleedOffServers: true,
+   *   bleedOffDurationMinutes: 10
+   * });
    * ```
    *
    * @see https://create.roblox.com/docs/cloud/reference/Universe#Cloud_RestartUniverseServers
    */
-  async restartUniverseServers(universeId: string): Promise<void> {
+  async restartUniverseServers(
+    universeId: string,
+    body: RestartUniverseServersBody = {},
+  ): Promise<void> {
     return this.http.request<void>(
       `/cloud/v2/universes/${universeId}:restartServers`,
       {
         method: "POST",
-        body: JSON.stringify({}),
+        body: JSON.stringify(body),
       },
     );
   }

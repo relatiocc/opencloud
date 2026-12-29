@@ -145,16 +145,19 @@ export class Users {
    * @param options - List options for pagination
    * @param options.maxPageSize - Maximum items per page (default set by API)
    * @param options.pageToken - Token from previous response for next page
+   * @param options.filter - Filter expression using only `quotaType`, `assetType`, `==`, and `&&` (e.g., `"quotaType == RateLimitUpload && assetType == Audio"`)
    * @returns Promise resolving to a page of asset quotas
    * @throws {AuthError} If API key is invalid
    * @throws {OpenCloudError} If the user is not found or other API error occurs
    *
    * @example
    * ```typescript
-   * const quotas = await client.users.listAssetQuotas('123456789');
+   * const quotas = await client.users.listAssetQuotas('123456789', {
+   *   filter: 'quotaType == RateLimitUpload && assetType == Audio'
+   * });
    *
    * for (const quota of quotas.assetQuotas) {
-   *   console.log(`${quota.assetType}: ${quota.usage} used`);
+   *   console.log(`${quota.assetType}: ${quota.usage} of ${quota.capacity} used`);
    *   console.log(`Resets at: ${quota.usageResetTime}`);
    * }
    * ```
@@ -163,12 +166,13 @@ export class Users {
    */
   async listAssetQuotas(
     userId: string,
-    options: ListOptions = {},
+    options: ListOptions & { filter?: string } = {},
   ): Promise<AssetQuotasPage> {
     const searchParams = new URLSearchParams();
     if (options.maxPageSize)
       searchParams.set("maxPageSize", options.maxPageSize.toString());
     if (options.pageToken) searchParams.set("pageToken", options.pageToken);
+    if (options.filter) searchParams.set("filter", options.filter);
 
     return this.http.request<AssetQuotasPage>(
       `/cloud/v2/users/${userId}/asset-quotas`,
@@ -207,7 +211,8 @@ export class Users {
    *     },
    *     analyticsData: {
    *       category: "Bronze egg hatched"
-   *     }
+   *     },
+   *     scheduleTime: "2026-12-30T18:00:00Z"
    *   }
    * });
    * ```

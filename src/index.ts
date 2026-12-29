@@ -42,7 +42,7 @@ export interface OpenCloudConfig {
  *   kind: "oauth2",
  *   accessToken: "user-token"
  * });
- * const groups = await userClient.groups.listMemberships("123456");
+ * const groups = await userClient.groups.listGroupMemberships("123456");
  * ```
  */
 export class OpenCloud {
@@ -100,7 +100,7 @@ export class OpenCloud {
    *   kind: "oauth2",
    *   accessToken: "user-token-here"
    * });
-   * const groups = await userClient.groups.listMemberships("123456");
+   * const groups = await userClient.groups.listGroupMemberships("123456");
    *
    * // API key authentication
    * const adminClient = client.withAuth({

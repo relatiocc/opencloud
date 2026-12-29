@@ -11,7 +11,7 @@ const user = await client.users.get("123456789");
 
 console.log(user.displayName);  // "John Doe"
 console.log(user.name);         // "@johndoe"
-console.log(user.hasVerifiedBadge);
+console.log(user.premium);
 ```
 
 ## Generating Thumbnails
@@ -41,8 +41,8 @@ List items in a user's inventory with optional filtering:
 const inventory = await client.users.listInventoryItems("123456789");
 
 for (const item of inventory.inventoryItems) {
-  console.log(item.assetDetails.displayName);
-  console.log(item.assetDetails.assetType);
+  console.log(item.assetDetails?.assetId);
+  console.log(item.assetDetails?.inventoryItemAssetType);
 }
 ```
 
@@ -90,9 +90,17 @@ const quotas = await client.users.listAssetQuotas("123456789");
 for (const quota of quotas.assetQuotas) {
   console.log(`Asset Type: ${quota.assetType}`);
   console.log(`Usage: ${quota.usage}`);
-  console.log(`Limit: ${quota.quota}`);
+  console.log(`Limit: ${quota.capacity}`);
   console.log(`Resets at: ${quota.usageResetTime}`);
 }
+```
+
+Filter by quota type and asset type:
+
+```typescript
+const audioQuotas = await client.users.listAssetQuotas("123456789", {
+  filter: "quotaType == RateLimitUpload && assetType == Audio"
+});
 ```
 
 ## Sending Notifications
@@ -120,10 +128,13 @@ await client.users.createNotification("123456789", {
     },
     analyticsData: {
       category: "Daily Rewards"
-    }
+    },
+    scheduleTime: "2026-12-30T18:00:00Z"
   }
 });
 ```
+
+Omit `scheduleTime` to deliver the notification immediately.
 
 ::: warning
 Notifications require proper API key permissions for the specified universe.

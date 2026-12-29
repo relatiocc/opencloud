@@ -20,6 +20,7 @@ export interface GroupMembershipItem {
   updateTime: string;
   user: string;
   role: string;
+  roles: string[];
 }
 
 export interface JoinRequestItem {
@@ -66,6 +67,7 @@ export interface GroupPermissions {
   removeComments: boolean;
   manageBlockedWords: boolean;
   viewBlockedWords: boolean;
+  bypassSlowMode: boolean;
 }
 
 export interface GroupRole {
@@ -77,7 +79,7 @@ export interface GroupRole {
   description: string;
   rank: number;
   memberCount: number;
-  permissions: GroupPermissions[];
+  permissions: GroupPermissions;
 }
 
 export type GroupRolesPage = Page<GroupRole, "groupRoles">;
