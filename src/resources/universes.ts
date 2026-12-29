@@ -3,6 +3,7 @@ import { ListOptions } from "../types";
 import {
   GameJoinRestriction,
   PublishMessageBody,
+  RestartUniverseServersBody,
   SpeechAssetBody,
   SpeechAssetOperation,
   SpeechAssetResponse,
@@ -335,12 +336,15 @@ export class Universes {
    *
    * @see https://create.roblox.com/docs/cloud/reference/Universe#Cloud_RestartUniverseServers
    */
-  async restartUniverseServers(universeId: string): Promise<void> {
+  async restartUniverseServers(
+    universeId: string,
+    body: RestartUniverseServersBody = {},
+  ): Promise<void> {
     return this.http.request<void>(
       `/cloud/v2/universes/${universeId}:restartServers`,
       {
         method: "POST",
-        body: JSON.stringify({}),
+        body: JSON.stringify(body),
       },
     );
   }

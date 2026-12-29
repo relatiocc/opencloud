@@ -25,7 +25,8 @@ describe("Universes", () => {
       updateTime: "2024-10-15T12:00:00.000Z",
       displayName: "Test Universe",
       description: "This is a test universe for unit testing",
-      owner: "user",
+      user: "users/987654321",
+      rootPlace: "universes/123456789/places/456789123",
       visibility: "PUBLIC",
       facebookSocialLink: {
         title: "Facebook",
@@ -77,7 +78,8 @@ describe("Universes", () => {
       updateTime: "2024-10-15T12:00:00.000Z",
       displayName: "Test Universe",
       description: "Updated description",
-      owner: "user",
+      user: "users/987654321",
+      rootPlace: "universes/123456789/places/456789123",
       visibility: "PUBLIC",
       facebookSocialLink: { title: "", uri: "" },
       twitterSocialLink: { title: "", uri: "" },
@@ -495,6 +497,25 @@ describe("Universes", () => {
     );
     expect(calls[0]?.init?.method).toBe("POST");
     expect(calls[0]?.init?.body).toBe("{}");
+  });
+
+  it("POST /universes/{id}:restartServers with options", async () => {
+    const { fetchMock, calls } = makeFetchMock([{ status: 200, body: {} }]);
+    const openCloud = new OpenCloud({
+      apiKey: "test-api-key",
+      baseUrl,
+      fetchImpl: fetchMock,
+    });
+    const body = {
+      placeIds: [456789123],
+      closeAllVersions: true,
+      bleedOffServers: true,
+      bleedOffDurationMinutes: 10,
+    };
+
+    await openCloud.universes.restartUniverseServers("123456789", body);
+
+    expect(calls[0]?.init?.body).toBe(JSON.stringify(body));
   });
 
   it("POST /universes/{id}:translateText", async () => {

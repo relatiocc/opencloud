@@ -6,7 +6,8 @@ export interface Universe {
   updateTime: string;
   displayName: string;
   description: string;
-  owner: Owner;
+  user?: string;
+  group?: string;
   visibility: Visibility;
   facebookSocialLink: SocialLink;
   twitterSocialLink: SocialLink;
@@ -23,6 +24,7 @@ export interface Universe {
   tabletEnabled: boolean;
   consoleEnabled: boolean;
   vrEnabled: boolean;
+  rootPlace: string;
 }
 
 export interface UniverseBody {
@@ -122,6 +124,13 @@ export interface PublishMessageBody {
   message: string;
 }
 
+export interface RestartUniverseServersBody {
+  placeIds?: number[];
+  closeAllVersions?: boolean;
+  bleedOffServers?: boolean;
+  bleedOffDurationMinutes?: number;
+}
+
 export interface TranslateTextBody {
   text: string;
   sourceLanguageCode: LanguageCode;
@@ -135,7 +144,6 @@ export interface TranslateTextResponse {
 
 export type UserRestrictionPage = Page<UserRestriction, "userRestrictions">;
 export type UserRestrictionLogPage = Page<UserRestrictionLog, "logs">;
-export type Owner = "user" | "group";
 export type Visibility = "VISIBILITY_UNSPECIFIED" | "PUBLIC" | "PRIVATE";
 export type AgeRating =
   | "AGE_RATING_UNSPECIFIED"
