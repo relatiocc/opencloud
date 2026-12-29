@@ -56,7 +56,7 @@ jobs:
           path: src/docs/.vitepress/dist
 
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
-        run: npm audit signatures
+        run: pnpm audit signatures
 
       - name: Release
         run: pnpm exec semantic-release
