@@ -163,12 +163,13 @@ export class Users {
    */
   async listAssetQuotas(
     userId: string,
-    options: ListOptions = {},
+    options: ListOptions & { filter?: string } = {},
   ): Promise<AssetQuotasPage> {
     const searchParams = new URLSearchParams();
     if (options.maxPageSize)
       searchParams.set("maxPageSize", options.maxPageSize.toString());
     if (options.pageToken) searchParams.set("pageToken", options.pageToken);
+    if (options.filter) searchParams.set("filter", options.filter);
 
     return this.http.request<AssetQuotasPage>(
       `/cloud/v2/users/${userId}/asset-quotas`,
