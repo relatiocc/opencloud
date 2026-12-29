@@ -1,3 +1,9 @@
+# [1.11.0](https://github.com/relatiocc/opencloud/compare/v1.10.2...v1.11.0) (2026-12-29)
+
+### Features
+
+* sync SDK with the current Open Cloud API and update tooling ([#12](https://github.com/relatiocc/opencloud/issues/12)) ([6fd5d9a](https://github.com/relatiocc/opencloud/commit/6fd5d9a2a3bda994cb76be2bd139ad2e574608ef))
+
 ## [1.10.2](https://github.com/relatiocc/opencloud/compare/v1.10.1...v1.10.2) (2025-11-20)
 
 
